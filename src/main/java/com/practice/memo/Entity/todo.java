@@ -1,5 +1,6 @@
 package com.practice.memo.Entity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -13,8 +14,13 @@ import lombok.Data;
 public class Todo {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(nullable = false, updatable = false)
     private Long id;
+    
+    @Column(nullable = false)
     private String title;
+    
+    @Column(nullable = false)
     private String description;
 
 }

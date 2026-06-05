@@ -11,20 +11,20 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import com.practice.memo.Entity.Todo;
-import com.practice.memo.Repository.TodoRepository;
+import com.practice.memo.Service.TodoService;
 
 @Controller
 public class TodoController {
 
     // タスクを保存するリスト
     @Autowired
-    private TodoRepository todoRepository;
+    private TodoService todoService;
 
     
     @GetMapping("/")
     
     public String showList(Model model) {
-        List<Todo> todoList = todoRepository.findAll();
+        List<Todo> todoList = todoService.getAllTodos();
         // タスク一覧をModelに渡す
        model.addAttribute("todos", todoList);
        return "index";
@@ -35,17 +35,14 @@ public class TodoController {
             @RequestParam String title,
             @RequestParam String description) {
         // リストにタスクを追加
-        Todo newTodo = new Todo();
-        newTodo.setTitle(title);
-        newTodo.setDescription(description);
-        todoRepository.save(newTodo);
+        todoService.addTodo(title, description);
         return "redirect:/";
     }
     
     @PostMapping("/delete/{id}")
     public String deleteTodo(@PathVariable Long id) {
         // タスクをリストから削除
-        todoRepository.deleteById(id);
+        todoService.deleteTodo(id);
         return "redirect:/";
     }
 }
