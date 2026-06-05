@@ -10,7 +10,7 @@ import lombok.Data;
 
 @Entity
 @Data
-public class todo {
+public class Todo {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

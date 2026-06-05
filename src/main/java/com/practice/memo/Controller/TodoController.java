@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import com.practice.memo.Entity.todo;
+import com.practice.memo.Entity.Todo;
 import com.practice.memo.Repository.TodoRepository;
 
 @Controller
@@ -24,7 +24,7 @@ public class TodoController {
     @GetMapping("/")
     
     public String showList(Model model) {
-        List<todo> todoList = todoRepository.findAll();
+        List<Todo> todoList = todoRepository.findAll();
         // タスク一覧をModelに渡す
        model.addAttribute("todos", todoList);
        return "index";
@@ -35,7 +35,7 @@ public class TodoController {
             @RequestParam String title,
             @RequestParam String description) {
         // リストにタスクを追加
-        todo newTodo = new todo();
+        Todo newTodo = new Todo();
         newTodo.setTitle(title);
         newTodo.setDescription(description);
         todoRepository.save(newTodo);
