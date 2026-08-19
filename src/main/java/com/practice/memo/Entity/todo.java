@@ -22,5 +22,14 @@ public class Todo {
     
     @Column(nullable = false)
     private String description;
+    
+    @Column(nullable = false)
+    private String createdAt;
+    
+    @Column(nullable = false)
+    private boolean outputFlag = false; 
+    
+    @Column(nullable = true)
+    private String pokemonImageUrl;
 
 }

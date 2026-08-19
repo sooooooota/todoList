@@ -22,7 +22,6 @@ public class TodoController {
 
     
     @GetMapping("/")
-    
     public String showList(Model model) {
         List<Todo> todoList = todoService.getAllTodos();
         // タスク一覧をModelに渡す
