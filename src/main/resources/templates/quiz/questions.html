@@ -92,6 +92,23 @@
                 </button>
             </form>
         </section>
+        <!-- ===== 結果メッセージ表示 ===== -->
+        <p class="result-banner is-correct" th:if="${successMessage != null}" th:text="${successMessage}"></p>
+        <p class="result-banner is-wrong" th:if="${errorMessage != null}" th:text="${errorMessage}"></p>
+
+        <!-- ===== Excel 一括登録フォーム ===== -->
+        <section class="add-form-section">
+            <form class="quiz-form"
+                  th:action="@{/quiz/questions/import}"
+                  method="post"
+                  enctype="multipart/form-data">
+                <div class="form-row">
+                    <label for="excelFile">Excel ファイルから一括登録（.xlsx / .xls）</label>
+                    <input type="file" id="excelFile" name="excelFile" accept=".xlsx,.xls">
+                </div>
+                <button type="submit" class="btn-add">Excel を読み込む</button>
+            </form>
+        </section>
 
     </div>
 
