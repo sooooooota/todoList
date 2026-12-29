@@ -15,9 +15,6 @@ import com.practice.memo.quiz.service.QuizListService;
 
 /**
  * 作成したクイズ問題一覧画面の Controller
- *
- * 画面遷移（メニュータブから開く GET /quiz/list）は動作する状態にしてあります。
- * 一覧の Model 受け渡し・削除処理の箇所を TODO に沿って実装してください。
  */
 @Controller
 @RequestMapping("/quiz/list")
@@ -31,12 +28,8 @@ public class QuizListController {
      */
     @GetMapping
     public String showQuestionListPage(Model model) {
-        // =========================================================
-        // TODO (QuizListController-1): 取得した問題一覧を Model に渡そう
-        //   ヒント: model.addAttribute("questions", questions);
-        // =========================================================
         List<QuizQuestion> questions = quizListService.getAllQuestions();
-
+        model.addAttribute("questions", questions);
         return "quiz/list";
     }
 
@@ -45,10 +38,7 @@ public class QuizListController {
      */
     @PostMapping("/delete/{id}")
     public String deleteQuestion(@PathVariable Long id) {
-        // =========================================================
-        // TODO (QuizListController-2): 指定IDの問題を削除しよう
-        //   ヒント: quizListService.deleteQuestion(id);
-        // =========================================================
+        quizListService.deleteQuestion(id);
         return "redirect:/quiz/list";
     }
 

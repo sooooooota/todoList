@@ -14,46 +14,72 @@
 
     <div class="app">
 
-        <!-- 共通メニュータブ（完成済み） -->
+        <!-- 共通メニュータブ -->
         <nav th:replace="~{fragments/nav :: menu('list')}"></nav>
 
         <header class="app-header">
             <h1>問題一覧</h1>
             <p class="subtitle">登録済みのクイズ問題を確認・管理しよう</p>
+            <div class="todo-count" th:if="${!#lists.isEmpty(questions)}">
+                登録数 <strong th:text="${#lists.size(questions)}">0</strong> 問
+            </div>
         </header>
 
         <!-- ===== 登録済み問題一覧 ===== -->
         <section class="question-list-section">
-            <h2 class="section-title">登録済みの問題一覧</h2>
+            <h2 class="section-title" th:if="${!#lists.isEmpty(questions)}">登録済みの問題一覧</h2>
 
-            <!--
-                TODO (Thymeleaf-6): Spring Boot から受け取った問題リストを繰り返し表示しよう
-                ヒント:
-                  - index.html の th:each="todo : ${todos}" がそのまま参考になります！
-                  - 一覧が空のとき: th:if="${#lists.isEmpty(questions)}"
-                  - 問題があるとき: th:if="${!#lists.isEmpty(questions)}"
-                  - 各要素のループ: th:each="q : ${questions}"
-                  - 削除フォーム:   th:action="@{/quiz/list/delete/{id}(id=${q.id})}" method="post"
-            -->
-            <ul class="question-list">
-                <li class="question-item is-sample">
+            <ul class="question-list" th:if="${!#lists.isEmpty(questions)}">
+                <li class="question-item" th:each="q : ${questions}">
                     <div class="question-item-content">
                         <div class="question-item-meta">
-                            <span class="todo-badge">TODO / サンプル表示</span>
+                            <span class="question-id" th:text="'#' + ${q.id}">#1</span>
+                            <div class="category-tag-list" th:if="${!#lists.isEmpty(q.category)}">
+                                <span class="category-tag"
+                                      th:each="cat : ${q.category}"
+                                      th:text="${cat}">ジャンル</span>
+                            </div>
                         </div>
-                        <div class="question-item-text">ここに th:each で登録した問題文が表示されます</div>
-                        <div class="question-item-answer">正解：<span>（ここに正解を表示）</span></div>
+
+                        <div class="question-item-text" th:text="${q.question}">問題文</div>
+
+                        <div class="question-item-details">
+                            <div class="question-item-answer">
+                                <strong>正解：</strong><span th:text="${q.answer}">正解</span>
+                            </div>
+                            <div class="question-item-sub" th:if="${!#strings.isEmpty(q.otherAnswer)}">
+                                <strong>別解：</strong><span th:text="${q.otherAnswer}">別解</span>
+                            </div>
+                            <div class="question-item-sub" th:if="${!#strings.isEmpty(q.explanation)}">
+                                <strong>解説：</strong><span th:text="${q.explanation}">解説</span>
+                            </div>
+                        </div>
                     </div>
+
                     <div class="todo-actions">
-                        <button type="button" class="btn-delete" title="削除（未実装）" aria-label="削除（未実装）" disabled>
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <polyline points="3 6 5 6 21 6"></polyline>
-                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-                            </svg>
-                        </button>
+                        <form class="delete-form"
+                              th:action="@{/quiz/list/delete/{id}(id=${q.id})}"
+                              method="post"
+                              onsubmit="return confirm('この問題を削除しますか？');">
+                            <button type="submit" class="btn-delete" title="削除" aria-label="削除">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="3 6 5 6 21 6"></polyline>
+                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                </svg>
+                            </button>
+                        </form>
                     </div>
                 </li>
             </ul>
+
+            <div class="empty-state" th:if="${#lists.isEmpty(questions)}">
+                <div class="empty-state-icon" aria-hidden="true">?</div>
+                <p>登録されている問題はまだありません</p>
+                <p class="hint">「問題入力」から最初のクイズを登録しましょう</p>
+                <div class="empty-state-actions">
+                    <a class="btn-add" th:href="@{/quiz/questions}">問題を登録する</a>
+                </div>
+            </div>
         </section>
 
     </div>
