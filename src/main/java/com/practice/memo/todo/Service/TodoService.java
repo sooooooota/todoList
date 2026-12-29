@@ -1,4 +1,4 @@
-package com.practice.memo.Service;
+package com.practice.memo.todo.Service;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -7,8 +7,8 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.practice.memo.Entity.Todo;
-import com.practice.memo.Repository.TodoRepository;
+import com.practice.memo.todo.Entity.Todo;
+import com.practice.memo.todo.Repository.TodoRepository;
 
 @Service
 public class TodoService {

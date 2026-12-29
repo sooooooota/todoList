@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>問題一覧 | 早押しクイズ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/quiz.css}">
+</head>
+<body>
+
+    <div class="app">
+
+        <!-- 共通メニュータブ（完成済み） -->
+        <nav th:replace="~{fragments/nav :: menu('list')}"></nav>
+
+        <header class="app-header">
+            <h1>問題一覧</h1>
+            <p class="subtitle">登録済みのクイズ問題を確認・管理しよう</p>
+        </header>
+
+        <!-- ===== 登録済み問題一覧 ===== -->
+        <section class="question-list-section">
+            <h2 class="section-title">登録済みの問題一覧</h2>
+
+            <!--
+                TODO (Thymeleaf-6): Spring Boot から受け取った問題リストを繰り返し表示しよう
+                ヒント:
+                  - index.html の th:each="todo : ${todos}" がそのまま参考になります！
+                  - 一覧が空のとき: th:if="${#lists.isEmpty(questions)}"
+                  - 問題があるとき: th:if="${!#lists.isEmpty(questions)}"
+                  - 各要素のループ: th:each="q : ${questions}"
+                  - 削除フォーム:   th:action="@{/quiz/list/delete/{id}(id=${q.id})}" method="post"
+            -->
+            <ul class="question-list">
+                <li class="question-item is-sample">
+                    <div class="question-item-content">
+                        <div class="question-item-meta">
+                            <span class="todo-badge">TODO / サンプル表示</span>
+                        </div>
+                        <div class="question-item-text">ここに th:each で登録した問題文が表示されます</div>
+                        <div class="question-item-answer">正解：<span>（ここに正解を表示）</span></div>
+                    </div>
+                    <div class="todo-actions">
+                        <button type="button" class="btn-delete" title="削除（未実装）" aria-label="削除（未実装）" disabled>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="3 6 5 6 21 6"></polyline>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+    </div>
+
+</body>
+</html>

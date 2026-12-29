@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>早押しクイズ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/quiz.css}">
+</head>
+<body>
+
+    <div class="app app--quiz-play">
+
+        <!-- 共通メニュータブ -->
+        <nav th:replace="~{fragments/nav :: menu('quiz')}"></nav>
+
+        <main class="quiz-frame">
+
+            <!-- ===== 上段：問題文 ／ 答え・解説（右側に〇×判定） ===== -->
+            <section class="quiz-board-card">
+                <div class="question-section" id="questionBoard"
+                     th:attr="data-question=${quiz != null ? quiz.question : ''},
+                              data-answered=${isCorrect != null},
+                              data-auto-start=${autoStart == true && isCorrect == null && quiz != null}">
+                    <div class="question-header-row">
+                        <span class="question-label">問題文</span>
+                        <span class="quiz-status"
+                              id="quizStatus"
+                              th:text="${isCorrect != null} ? '解答済み' : '待機中'">待機中</span>
+                    </div>
+                    <p class="question-stream"
+                       id="questionStream"
+                       aria-live="polite"
+                       th:text="${isCorrect != null && quiz != null} ? ${quiz.question} : (${isFirstQuestion == null || isFirstQuestion} ? '「スタート」を押すと問題文がここに流れます' : '「次の問題へ」を押すと出題が始まります')">
+                        「スタート」を押すと問題文がここに流れます
+                    </p>
+                </div>
+
+                <!-- 答え・解説エリア（解答時に右側に〇×を表示） -->
+                <div class="answer-reveal-section">
+                    <div class="reveal-content">
+                        <div class="reveal-row">
+                            <span class="reveal-label">答え</span>
+                            <span class="reveal-value"
+                                  th:if="${isCorrect != null && quiz != null}"
+                                  th:text="${quiz.answer}"></span>
+                            <span class="reveal-value is-placeholder"
+                                  th:unless="${isCorrect != null && quiz != null}">（解答後に表示されます）</span>
+                        </div>
+                        <div class="reveal-row">
+                            <span class="reveal-label">解説</span>
+                            <span class="reveal-value"
+                                  th:if="${isCorrect != null && quiz != null}"
+                                  th:text="${#strings.isEmpty(quiz.explanation) ? '解説はありません' : quiz.explanation}"></span>
+                            <span class="reveal-value is-placeholder"
+                                  th:unless="${isCorrect != null && quiz != null}">（解答後に表示されます）</span>
+                        </div>
+                    </div>
+
+                    <div class="reveal-judge"
+                         th:if="${isCorrect != null}"
+                         th:classappend="${isCorrect} ? ' is-correct' : ' is-wrong'"
+                         th:attr="aria-label=${isCorrect} ? '正解' : '不正解'"
+                         th:text="${isCorrect} ? '〇' : '×'">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 統合ボタン：1問目は「スタート」、2問目以降（解答後含む）は「次の問題へ」 -->
+            <div class="quiz-controls">
+                <button type="button"
+                        class="btn-primary-action"
+                        id="startQuizBtn"
+                        th:if="${(isFirstQuestion == null || isFirstQuestion) && isCorrect == null}">
+                    スタート
+                </button>
+                <form class="next-form"
+                      id="nextQuestionForm"
+                      th:unless="${(isFirstQuestion == null || isFirstQuestion) && isCorrect == null}"
+                      th:action="@{/quiz/next}"
+                      method="post">
+                    <button type="submit" class="btn-primary-action" id="nextQuizBtn">次の問題へ</button>
+                </form>
+            </div>
+
+            <!-- ===== 下段：左「早押しボタン」 ／ 右「〇・× スコアボード ＋ リセット」 ===== -->
+            <section class="quiz-bottom-grid">
+                <div class="buzzer-section">
+                    <button type="button" class="buzzer-btn" id="buzzerBtn" disabled>
+                        <span class="buzzer-ring" aria-hidden="true"></span>
+                        <span class="buzzer-text">早押しボタン</span>
+                    </button>
+                    <p class="buzzer-hint">問題文が流れている間にクリック（Space キー対応）</p>
+                </div>
+
+                <div class="score-panel">
+                    <div class="score-board" aria-label="正誤カウント">
+                        <div class="score-col score-col--correct">
+                            <div class="score-header" aria-label="正解">〇</div>
+                            <div class="score-body">
+                                <span class="score-label">正解の数</span>
+                                <span class="score-value" th:text="${correctCount ?: 0}">0</span>
+                            </div>
+                        </div>
+                        <div class="score-col score-col--wrong">
+                            <div class="score-header" aria-label="不正解">×</div>
+                            <div class="score-body">
+                                <span class="score-label">不正解の数</span>
+                                <span class="score-value" th:text="${wrongCount ?: 0}">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form class="reset-form" th:action="@{/quiz/reset}" method="post">
+                        <button type="submit" class="btn-reset">〇×をリセット</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ===== 回答入力フォーム（早押し後に表示） ===== -->
+            <section class="answer-section is-hidden" id="answerSection">
+                <form class="answer-form" th:action="@{/quiz/answer}" method="post">
+                    <input type="hidden" name="questionId" th:value="${quiz != null ? quiz.id : ''}">
+                    <div class="form-row">
+                        <label for="userAnswer">あなたの回答</label>
+                        <input type="text" id="userAnswer" name="userAnswer" placeholder="答えを入力してください" autocomplete="off">
+                    </div>
+                    <button type="submit" class="btn-add">回答を送信</button>
+                </form>
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- エラーがあるときだけモーダルを描画する -->
+    <div class="error-modal-backdrop" id="errorModal" th:if="${errorMessage != null}">
+        <div class="error-modal" role="dialog" aria-modal="true" aria-labelledby="errorModalTitle">
+            <h2 id="errorModalTitle">エラー</h2>
+            <p th:text="${errorMessage}">エラーメッセージ</p>
+            <div class="error-modal-actions">
+                <a class="btn-add" th:href="@{/quiz/questions}">問題を登録しに行く</a>
+            </div>
+        </div>
+    </div>
+
+    <script th:src="@{/js/quiz.js}"></script>
+</body>
+</html>

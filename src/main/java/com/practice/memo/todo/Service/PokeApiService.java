@@ -1,10 +1,10 @@
-package com.practice.memo.Service;
+package com.practice.memo.todo.Service;
 
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.client.RestTemplate;
 
-import com.practice.memo.Dto.PokemonDto;
+import com.practice.memo.todo.Dto.PokemonDto;
 
 @Service
 public class PokeApiService {

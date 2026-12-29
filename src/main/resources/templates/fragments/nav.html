@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<body>
+    <!--
+        共通メニュータブ（フラグメント）
+        使い方: <div th:replace="~{fragments/nav :: menu('todo')}"></div>
+        引数 activeTab: 'todo' | 'quiz' | 'questions' | 'list'
+    -->
+    <nav class="nav-tabs" th:fragment="menu(activeTab)" aria-label="ページ切り替えメニュー">
+        <a class="nav-tab"
+           th:classappend="${activeTab == 'todo'} ? ' is-active'"
+           th:attr="aria-current=${activeTab == 'todo'} ? 'page' : null"
+           th:href="@{/}">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 11l3 3L22 4"></path>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            <span>ToDoリスト</span>
+        </a>
+
+        <a class="nav-tab"
+           th:classappend="${activeTab == 'quiz'} ? ' is-active'"
+           th:attr="aria-current=${activeTab == 'quiz'} ? 'page' : null"
+           th:href="@{/quiz}">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <span>早押しクイズ</span>
+        </a>
+
+        <a class="nav-tab"
+           th:classappend="${activeTab == 'questions'} ? ' is-active'"
+           th:attr="aria-current=${activeTab == 'questions'} ? 'page' : null"
+           th:href="@{/quiz/questions}">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+            <span>問題入力</span>
+        </a>
+
+        <a class="nav-tab"
+           th:classappend="${activeTab == 'list'} ? ' is-active'"
+           th:attr="aria-current=${activeTab == 'list'} ? 'page' : null"
+           th:href="@{/quiz/list}">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="8" y1="6" x2="21" y2="6"></line>
+                <line x1="8" y1="12" x2="21" y2="12"></line>
+                <line x1="8" y1="18" x2="21" y2="18"></line>
+                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+            <span>問題一覧</span>
+        </a>
+    </nav>
+</body>
+</html>

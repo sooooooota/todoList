@@ -1,6 +1,6 @@
-package com.practice.memo.Controller;
+package com.practice.memo.todo.Controller;
 
-import com.practice.memo.Service.TextOutputService;
+import com.practice.memo.todo.Service.TextOutputService;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;

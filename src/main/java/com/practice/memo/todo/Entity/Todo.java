@@ -1,4 +1,4 @@
-package com.practice.memo.Entity;
+package com.practice.memo.todo.Entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

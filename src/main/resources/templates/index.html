@@ -13,6 +13,8 @@
 
     <div class="app">
 
+        <nav th:replace="~{fragments/nav :: menu('todo')}"></nav>
+
         <header class="app-header">
             <h1>ToDoリスト</h1>
             <p class="subtitle">タスクを整理して、集中力を高めよう</p>
@@ -49,8 +51,8 @@
                     <span class="todo-indicator" aria-hidden="true"></span>
                     <div class="todo-content">
                         <div class="todo-meta">
-                            <time class="todo-date" th:text="${todo.createdAt}"></time>
                             <img class="todo-icon" th:src="${todo.pokemonImageUrl}" alt="ポケモンアイコン" th:if="${todo.pokemonImageUrl != null}">
+                            <time class="todo-date" th:text="${todo.createdAt}"></time>                            
                         </div>
                         <div class="todo-title" th:text="${todo.title}"></div>
                         <div class="todo-description" th:text="${todo.description}"></div>

@@ -1,7 +1,7 @@
-package com.practice.memo.Service;
+package com.practice.memo.todo.Service;
 
-import com.practice.memo.Entity.Todo;
-import com.practice.memo.Repository.TodoRepository;
+import com.practice.memo.todo.Entity.Todo;
+import com.practice.memo.todo.Repository.TodoRepository;
 import java.io.IOException;
 import java.io.PrintWriter;
 

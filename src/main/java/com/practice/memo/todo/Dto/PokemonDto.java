@@ -1,4 +1,4 @@
-package com.practice.memo.Dto;
+package com.practice.memo.todo.Dto;
 
 import lombok.Data;
 

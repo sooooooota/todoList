@@ -1,4 +1,4 @@
-package com.practice.memo.Controller;
+package com.practice.memo.todo.Controller;
 
 import java.util.List;
 
@@ -10,8 +10,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import com.practice.memo.Entity.Todo;
-import com.practice.memo.Service.TodoService;
+import com.practice.memo.todo.Entity.Todo;
+import com.practice.memo.todo.Service.TodoService;
 
 @Controller
 public class TodoController {
